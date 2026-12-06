@@ -556,6 +556,10 @@
   .mobile-menu .mm-sub{font-size:clamp(15px,4.6vw,20px);font-weight:600;letter-spacing:0;text-transform:none;
     color:var(--grey);padding:9px 0 9px 18px;border-bottom:1px solid var(--line)}
   .mobile-menu .mm-sub:hover{color:var(--orange)}
+  .dd-inner a.dd-child{padding:8px 16px 8px 34px;font-size:13.5px;color:#6c6760!important;position:relative}
+  .dd-inner a.dd-child::before{content:"";position:absolute;left:19px;top:50%;width:8px;height:1px;background:currentColor;opacity:.6}
+  .dd-inner a.dd-child:hover{color:var(--orange)!important}
+  .mobile-menu .mm-child{padding-left:36px;font-size:clamp(13px,4vw,17px)}
   /* selected-work photo cards */
   .cs-related{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,2.4vw,28px);margin-top:clamp(30px,5vh,50px)}
   .cs-related a{flex:1 1 clamp(240px,27vw,330px);max-width:380px;display:block}
@@ -734,7 +738,7 @@
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/about">About</a></li>
-      <li class="has-dd"><a href="/services">Services <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z"/></svg></a><div class="dd"><div class="dd-inner"><a href="/service-videography">Videography<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-photography">Photography<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-aerial-drone">Aerial &amp; Drone<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-social-media-management">Social Media Management<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-podcasting">Podcasting<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-content-creation">Content Creation<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-digital-marketing">Digital Marketing<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div></div></li>
+      <li class="has-dd"><a href="/services">Services <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.4l-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z"/></svg></a><div class="dd"><div class="dd-inner"><a href="/service-videography">Videography<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-photography">Photography<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-aerial-drone">Aerial &amp; Drone<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-social-media-management">Social Media Management<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-podcasting">Podcasting<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-content-creation">Content Creation<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a href="/service-digital-marketing">Digital Marketing<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a><a class="dd-child" href="/service-meta-ads">Meta Ads<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div></div></li>
       <li><a href="/projects">Projects</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contact">Contact us</a></li>
@@ -756,6 +760,7 @@
   <a class="mm-sub" href="/service-podcasting">Podcasting</a>
   <a class="mm-sub" href="/service-content-creation">Content Creation</a>
   <a class="mm-sub" href="/service-digital-marketing">Digital Marketing</a>
+  <a class="mm-sub mm-child" href="/service-meta-ads">Meta Ads</a>
   <a href="/projects">Projects</a>
   <a href="/blog">Blog</a>
   <a href="/contact">Contact us</a>
@@ -789,7 +794,7 @@
       <h2>Content built to stop the scroll</h2>
       <div class="body">
         <p>Strum Media creates short-form reels, campaign content and ongoing creative for <a class="ctx" href="/construction-media">construction</a>, property and trades brands across Melbourne, as well as <a class="ctx" href="/medical-media">medical and healthcare practices</a>, <a class="ctx" href="/hospitality-media">hospitality venues</a>, <a class="ctx" href="/retail-media">retail brands</a> and <a class="ctx" href="/automotive-media">car dealerships</a>. Everything is tailored to each platform and built to stop the scroll and actually perform.</p>
-        <p>From one-off campaigns to ongoing monthly creative, we cover reels, platform-native edits, graphic design, skits and creative direction — content that keeps your brand showing up and standing out. Want it seen by more people? We can turn it into <a class="ctx" href="/service-digital-marketing">Meta ad campaigns</a>.</p>
+        <p>From one-off campaigns to ongoing monthly creative, we cover reels, platform-native edits, graphic design, skits and creative direction — content that keeps your brand showing up and standing out. Want it seen by more people? We can turn it into <a class="ctx" href="/service-meta-ads">Meta ad campaigns</a>.</p>
         </div>
     </div>
   </div>
