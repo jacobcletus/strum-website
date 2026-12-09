@@ -27,6 +27,16 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Shared tracking script: always revalidate so tracking fixes go live on deploy
+/strum-tracking.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Enquiry thank-you page: never index
+/thank-you
+  X-Robots-Tag: noindex, nofollow
+/thank-you.html
+  X-Robots-Tag: noindex, nofollow
+
 # Security / best-practice headers (site-wide)
 /*
   X-Content-Type-Options: nosniff
