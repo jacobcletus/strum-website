@@ -37,6 +37,12 @@
 /thank-you.html
   X-Robots-Tag: noindex, nofollow
 
+# Ad landing page: never index
+/showcase
+  X-Robots-Tag: noindex, nofollow
+/showcase.html
+  X-Robots-Tag: noindex, nofollow
+
 # Security / best-practice headers (site-wide)
 /*
   X-Content-Type-Options: nosniff
