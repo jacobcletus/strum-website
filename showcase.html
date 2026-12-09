@@ -681,16 +681,91 @@
     .sc-gallery figcaption span{font-size:9px;letter-spacing:.1em}
   }
 </style>
+<style>
+  /* ===== Showcase: motion and energy ===== */
+  .sc-logo img{height:24px;width:auto;display:block}
+  @media(max-width:700px){.sc-logo img{height:20px}}
+
+  /* slow push-in on the hero footage */
+  .sc-hero-media video{animation:scZoom 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+  @keyframes scZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+  /* hero text arrives line by line */
+  .sc-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+  .sc-hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:scUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .sc-hero h1 .ln:nth-child(1)>span{animation-delay:.25s}
+  .sc-hero h1 .ln:nth-child(2)>span{animation-delay:.42s}
+  @keyframes scUp{to{transform:none}}
+  .sc-in{opacity:0;transform:translateY(16px);animation:scFade .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .sc-in.d1{animation-delay:.1s}.sc-in.d3{animation-delay:.75s}.sc-in.d4{animation-delay:.95s}
+  @keyframes scFade{to{opacity:1;transform:none}}
+
+  /* scroll cue */
+  .sc-cue{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,60px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+  .sc-cue i{display:block;width:2px;height:54px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;border-radius:2px}
+  .sc-cue i:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--orange);animation:scDrop 1.8s ease-in-out infinite}
+  @keyframes scDrop{to{top:100%}}
+
+  /* orange marquee under the hero */
+  .sc-marq{background:var(--orange);overflow:hidden;white-space:nowrap}
+  .sc-marq-t{display:inline-flex;align-items:center;gap:26px;padding:16px 0;animation:scMarq 30s linear infinite}
+  .sc-marq b{font-size:clamp(15px,1.6vw,20px);font-weight:800;letter-spacing:-.01em;text-transform:uppercase;color:#0c0c0c}
+  .sc-marq s{text-decoration:none;color:#fff;font-size:18px}
+  @keyframes scMarq{to{transform:translateX(-50%)}}
+
+  /* chapter numbers */
+  .sc-num{display:block;font-size:13px;letter-spacing:.24em;font-weight:700;color:var(--orange);margin-bottom:12px}
+
+  /* film play badge */
+  .sc-playable{position:relative}
+  .sc-play{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,rgba(12,12,12,0) 40%,rgba(12,12,12,.45));color:#fff;font-weight:700;font-size:15px;transition:opacity .3s}
+  .sc-play svg{width:28px;height:28px;fill:#fff;box-sizing:content-box;padding:20px;border-radius:50%;background:var(--orange);
+    box-shadow:0 0 0 0 rgba(250,70,22,.6);animation:scPulse 2.2s ease-out infinite;transition:transform .25s}
+  .sc-play:hover svg{transform:scale(1.08)}
+  .sc-playable.playing .sc-play{opacity:0;pointer-events:none}
+  @keyframes scPulse{70%{box-shadow:0 0 0 22px rgba(250,70,22,0)}100%{box-shadow:0 0 0 0 rgba(250,70,22,0)}}
+
+  /* staggered reveal for gallery tiles and tags */
+  .sc-gallery figure,.sc-tags li,.sc-reel{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in .sc-reel,.rv.in figure,.rv.in li{opacity:1;transform:none}
+  .rv.in figure:nth-child(2),.rv.in li:nth-child(2),.rv.in .sc-reel:nth-child(2){transition-delay:.08s}
+  .rv.in figure:nth-child(3),.rv.in li:nth-child(3),.rv.in .sc-reel:nth-child(3){transition-delay:.16s}
+  .rv.in figure:nth-child(4),.rv.in li:nth-child(4){transition-delay:.24s}
+  .rv.in figure:nth-child(5),.rv.in li:nth-child(5){transition-delay:.32s}
+  .rv.in figure:nth-child(6),.rv.in li:nth-child(6){transition-delay:.4s}
+  .rv.in figure:nth-child(7),.rv.in li:nth-child(7){transition-delay:.48s}
+  .rv.in figure:nth-child(8),.rv.in li:nth-child(8){transition-delay:.56s}
+  .sc-tags li{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),background .2s,color .2s,border-color .2s}
+  .sc-tags li:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+  /* sticky mobile CTA */
+  .sc-sticky{display:none}
+  @media(max-width:700px){
+    .sc-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:300;align-items:center;justify-content:space-between;
+      height:58px;padding:0 8px 0 22px;border-radius:40px;background:#d4380d;color:#fff;font-weight:700;font-size:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+    .sc-sticky.on{transform:none}
+    .sc-sticky .circle{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+    .sc-sticky .circle svg{width:18px;height:18px;fill:var(--orange)}
+    .sc-cue{display:none}
+    .sc-foot{padding-bottom:80px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .sc-hero-media video,.sc-marq-t,.sc-play svg,.sc-cue i:after{animation:none}
+    .sc-hero h1 .ln>span,.sc-in{animation:none;transform:none;opacity:1}
+    .sc-gallery figure,.sc-tags li,.sc-reel{opacity:1;transform:none;transition:none}
+  }
+</style>
 </head>
 <body data-page-category="showcase">
 
 <!-- SHOWCASE HEADER: logo only, no links into the main site -->
 <header class="sc-top">
   <div class="wrap sc-top-in">
-    <span class="sc-logo" aria-label="Strum Media">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.4 6.9L21 4.5l-3.4 6.4 6.9 1.1-6.9 1.1L21 19.5l-6.6-3.4L12 23l-2.4-6.9L3 19.5l3.4-6.4L-.5 12l6.9-1.1L3 4.5l6.6 3.4z"/></svg>
-      <b>Strum<span>.</span></b>
-    </span>
+    <span class="sc-logo"><img src="strum-logo-white.png" alt="Strum Media" width="414" height="72"></span>
     <a class="sc-top-cta" href="#enquire" data-track-cta="form_jump" data-cta-location="header">Start a project</a>
   </div>
 </header>
@@ -705,28 +780,33 @@
   </div>
   <div class="sc-hero-ov"></div>
   <div class="wrap sc-hero-in">
-    <span class="sc-eyebrow"><span class="star"><svg viewBox="0 0 24 24"><path d="M12 1l2.4 6.9L21 4.5l-3.4 6.4 6.9 1.1-6.9 1.1L21 19.5l-6.6-3.4L12 23l-2.4-6.9L3 19.5l3.4-6.4L-.5 12l6.9-1.1L3 4.5l6.6 3.4z"/></svg></span>Construction content showcase</span>
-    <h1>Your work deserves<br>to be <em>seen.</em></h1>
-    <p>Video, photography and drone content for builders, contractors and trades. This is a look at what we film on site.</p>
-    <div class="sc-hero-actions">
+    <span class="sc-eyebrow sc-in d1"><span class="star"><svg viewBox="0 0 24 24"><path d="M12 1l2.4 6.9L21 4.5l-3.4 6.4 6.9 1.1-6.9 1.1L21 19.5l-6.6-3.4L12 23l-2.4-6.9L3 19.5l3.4-6.4L-.5 12l6.9-1.1L3 4.5l6.6 3.4z"/></svg></span>Construction content showcase</span>
+    <h1><span class="ln"><span>Your work deserves</span></span><span class="ln"><span>to be <em>seen.</em></span></span></h1>
+    <p class="sc-in d3">Video, photography and drone content for builders, contractors and trades. This is a look at what we film on site.</p>
+    <div class="sc-hero-actions sc-in d4">
       <a class="btn" href="#enquire" data-track-cta="form_jump" data-cta-location="hero">Start a project
         <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span>
       </a>
       <a class="sc-ghost" href="#films">Watch the work</a>
     </div>
   </div>
+  <a class="sc-cue" href="#films" aria-label="Scroll to the work"><span>Scroll</span><i></i></a>
 </section>
+
+<!-- MARQUEE -->
+<div class="sc-marq" aria-hidden="true"><div class="sc-marq-t"><b>Site progress</b><s>&#10033;</s><b>Big pours</b><s>&#10033;</s><b>Drone and aerial</b><s>&#10033;</s><b>Crew profiles</b><s>&#10033;</s><b>Recruitment</b><s>&#10033;</s><b>Tender films</b><s>&#10033;</s><b>Social reels</b><s>&#10033;</s><b>Project photography</b><s>&#10033;</s><b>Site progress</b><s>&#10033;</s><b>Big pours</b><s>&#10033;</s><b>Drone and aerial</b><s>&#10033;</s><b>Crew profiles</b><s>&#10033;</s><b>Recruitment</b><s>&#10033;</s><b>Tender films</b><s>&#10033;</s><b>Social reels</b><s>&#10033;</s><b>Project photography</b><s>&#10033;</s></div></div>
 
 <!-- FILMS -->
 <section class="pad sc-films" id="films">
   <div class="wrap">
     <div class="cs-galhead rv">
-      <h2>On site films<span style="color:var(--orange)">.</span></h2>
+      <h2><small class="sc-num">01</small>On site films<span style="color:var(--orange)">.</span></h2>
       <p>Press play. Real jobs, real crews, filmed by our team.</p>
     </div>
     <div class="sc-film-grid rv">
       <figure class="sc-film">
-        <div class="cs-film">
+        <div class="cs-film sc-playable">
+          <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
           <video controls playsinline preload="none" poster="gcp-film-poster.jpg"
                  data-video-id="gcp_frankston_pour" data-video-title="Geelong Concrete Pumping Frankston pour"
                  aria-label="Geelong Concrete Pumping Frankston pour film by Strum Media">
@@ -736,7 +816,8 @@
         <figcaption><b>Geelong Concrete Pumping</b><span>20 hour basement pour, Frankston</span></figcaption>
       </figure>
       <figure class="sc-film">
-        <div class="cs-film">
+        <div class="cs-film sc-playable">
+          <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
           <video controls playsinline preload="none" poster="t4b-film-poster.jpg"
                  data-video-id="tech4best_slab_pour" data-video-title="Tech4Best industrial slab pour"
                  aria-label="Tech4Best industrial slab pour film by Strum Media">
@@ -753,7 +834,7 @@
 <section class="pad sc-reels" style="padding-top:0">
   <div class="wrap">
     <div class="cs-galhead rv">
-      <h2>Made for socials<span style="color:var(--orange)">.</span></h2>
+      <h2><small class="sc-num">02</small>Made for socials<span style="color:var(--orange)">.</span></h2>
       <p>Short vertical edits for Instagram, Facebook and LinkedIn.</p>
     </div>
     <div class="sc-reel-grid rv">
@@ -796,7 +877,7 @@
 <section class="pad" style="background:#fff">
   <div class="wrap">
     <div class="cs-galhead rv">
-      <h2>From the field<span style="color:var(--orange)">.</span></h2>
+      <h2><small class="sc-num">03</small>From the field<span style="color:var(--orange)">.</span></h2>
       <p>Stills and drone work from recent Melbourne jobs.</p>
     </div>
     <div class="sc-gallery rv">
@@ -900,7 +981,7 @@
 <section class="pad" style="background:var(--offwhite)">
   <div class="wrap">
     <div class="cs-galhead rv">
-      <h2>What we film<span style="color:var(--orange)">.</span></h2>
+      <h2><small class="sc-num">04</small>What we film<span style="color:var(--orange)">.</span></h2>
       <p>One crew for every kind of content your business needs.</p>
     </div>
     <ul class="sc-tags rv">
@@ -951,6 +1032,8 @@
   </div>
 </section>
 
+<a class="sc-sticky" href="#enquire" data-track-cta="form_jump" data-cta-location="sticky_mobile">Start a project <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></a>
+
 <!-- MINIMAL FOOTER: legal links only -->
 <footer class="sc-foot">
   <div class="wrap sc-foot-in">
@@ -971,6 +1054,19 @@
   (function(){
     var vids=[].slice.call(document.querySelectorAll('.sc-film video,.sc-reel video'));
     vids.forEach(function(v){v.addEventListener('play',function(){vids.forEach(function(o){if(o!==v&&!o.paused)o.pause();});});});
+  })();
+  /* big play badge on films */
+  [].forEach.call(document.querySelectorAll('.sc-playable'),function(w){
+    var v=w.querySelector('video'),btn=w.querySelector('.sc-play');
+    btn.addEventListener('click',function(){v.play();});
+    v.addEventListener('play',function(){w.classList.add('playing');});
+    v.addEventListener('pause',function(){if(v.currentTime<0.2)w.classList.remove('playing');});
+  });
+  /* sticky mobile CTA: show after the hero, hide at the form */
+  (function(){
+    var bar=document.querySelector('.sc-sticky'),hero=document.querySelector('.sc-hero'),form=document.getElementById('enquire');
+    function s(){var y=window.pageYOffset,show=y>hero.offsetHeight*0.8&&form.getBoundingClientRect().top>window.innerHeight*0.6;bar.classList.toggle('on',show);}
+    window.addEventListener('scroll',s,{passive:true});s();
   })();
   /* seamless logo marquee */
   (function(){
