@@ -604,6 +604,26 @@
   .sc-top-cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:40px;background:#fff;color:#0c0c0c;
     font-size:14px;font-weight:600;transition:background .2s,color .2s}
   .sc-top-cta:hover{background:var(--orange);color:#fff}
+  .sc-top-acts{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+  .sc-top-call{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:600;transition:color .2s}
+  .sc-top-call svg{width:16px;height:16px;fill:currentColor}
+  .sc-top-call:hover{color:var(--orange)}
+
+  /* quiet text link under a film row */
+  .sc-nudge{margin-top:clamp(22px,3vh,34px);font-size:16px;color:var(--grey)}
+  .sc-nudge a{color:#0c0c0c;font-weight:700;border-bottom:2px solid var(--orange);padding-bottom:2px;margin-left:6px;white-space:nowrap;transition:color .2s}
+  .sc-nudge a:hover{color:var(--orange)}
+
+  /* prompt shown when a film finishes */
+  .sc-reel-wrap{position:relative;border-radius:clamp(16px,2vw,26px);overflow:hidden}
+  .sc-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    padding:20px;text-align:center;background:rgba(12,12,12,.86);color:#fff;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .sc-end.on{opacity:1;visibility:visible}
+  .sc-end b{font-size:clamp(20px,2.4vw,32px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05;max-width:14ch}
+  .sc-end a{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:40px;background:var(--orange);color:#fff;font-size:15px;font-weight:700;transition:background .2s,color .2s}
+  .sc-end a:hover{background:#fff;color:#0c0c0c}
+  .sc-end button{border:0;background:none;color:rgba(255,255,255,.75);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .sc-end button:hover{color:#fff}
 
   .sc-hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;background:#0c0c0c;color:#fff}
   .sc-hero-media{position:absolute;inset:0}
@@ -636,6 +656,7 @@
 
   .sc-strip{background:#0c0c0c;color:#fff}
   .sc-strip-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:clamp(30px,5vh,52px);padding-bottom:clamp(30px,5vh,52px)}
+  .sc-strip p small{display:block;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--orange)}
   .sc-strip p{font-size:clamp(22px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;line-height:1.05;max-width:24ch}
 
   .sc-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
@@ -654,7 +675,8 @@
   .sc-enq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,80px);align-items:start}
   .sc-enq-text h2{margin-top:18px;font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-.035em;line-height:.92;text-transform:uppercase;color:#0c0c0c}
   .sc-enq-text p{max-width:40ch;margin-top:22px;font-size:16px;line-height:1.6;color:var(--grey)}
-  .sc-enq-text .sc-call{font-weight:600;color:#0c0c0c}
+  .sc-enq-text .sc-call,.sc-enq-text .sc-booking{font-weight:600;color:#0c0c0c}
+  .sc-enq-text .sc-booking+p{margin-top:8px}
   .sc-enq-text .sc-call a{color:var(--orange)}
   .sc-enq-text{position:sticky;top:40px}
   .ghl-form-wrap{min-height:674px;position:relative}
@@ -676,6 +698,9 @@
     .sc-reel-grid{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
     .sc-reel{scroll-snap-align:start}
     .sc-top-cta{height:40px;padding:0 16px;font-size:13px}
+    .sc-top-call{width:40px;height:40px;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
+    .sc-top-call span{display:none}
+    .sc-strip p small{font-size:12px;letter-spacing:.06em}
     .sc-gallery figcaption{padding:28px 10px 9px}
     .sc-gallery figcaption b{font-size:12.5px;line-height:1.2}
     .sc-gallery figcaption span{font-size:9px;letter-spacing:.1em}
@@ -743,10 +768,14 @@
   /* sticky mobile CTA */
   .sc-sticky{display:none}
   @media(max-width:700px){
-    .sc-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:300;align-items:center;justify-content:space-between;
-      height:58px;padding:0 8px 0 22px;border-radius:40px;background:#d4380d;color:#fff;font-weight:700;font-size:16px;
-      box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+    .sc-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:300;align-items:center;gap:10px;
+      transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
     .sc-sticky.on{transform:none}
+    .sc-sticky-main{flex:1;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 8px 0 22px;border-radius:40px;
+      background:#d4380d;color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .sc-sticky-call{flex:none;width:58px;height:58px;border-radius:50%;background:#0c0c0c;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .sc-sticky-call svg{width:22px;height:22px;fill:#fff}
     .sc-sticky .circle{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
     .sc-sticky .circle svg{width:18px;height:18px;fill:var(--orange)}
     .sc-cue{display:none}
@@ -766,7 +795,10 @@
 <header class="sc-top">
   <div class="wrap sc-top-in">
     <span class="sc-logo"><img src="strum-logo.png" alt="Strum Media" width="414" height="72"></span>
-    <a class="sc-top-cta" href="#enquire" data-track-cta="form_jump" data-cta-location="header">Start a project</a>
+    <div class="sc-top-acts">
+      <a class="sc-top-call" href="tel:+61370569217" data-cta-location="header" aria-label="Call Strum Media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+61 3 7056 9217</span></a>
+      <a class="sc-top-cta" href="#enquire" data-track-cta="form_jump" data-cta-location="header">Start a project</a>
+    </div>
   </div>
 </header>
 
@@ -827,6 +859,7 @@
         <figcaption><b>Tech4Best</b><span>Melbourne</span></figcaption>
       </figure>
     </div>
+    <p class="sc-nudge rv">Got a pour or a milestone coming up? <a href="#enquire" data-track-cta="form_jump" data-cta-location="after_melbourne">Get it filmed</a></p>
   </div>
 </section>
 
@@ -861,6 +894,7 @@
         <figcaption><b>Delta Group</b><span>Brisbane</span></figcaption>
       </figure>
     </div>
+    <p class="sc-nudge rv">Have a site in Queensland? <a href="#enquire" data-track-cta="form_jump" data-cta-location="after_brisbane">Talk to the team</a></p>
   </div>
 </section>
 
@@ -900,7 +934,7 @@
 <!-- MID CTA -->
 <section class="sc-strip">
   <div class="wrap sc-strip-in rv">
-    <p>Got a build, a pour or a crew worth showing off?</p>
+    <p><small>Now booking January and February shoots</small>Got a build, a pour or a crew worth showing off?</p>
     <a class="btn" href="#enquire" data-track-cta="form_jump" data-cta-location="after_films">Start a project
       <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span>
     </a>
@@ -1038,7 +1072,8 @@
       <div class="sc-enq-text rv">
         <span class="sc-eyebrow dark"><span class="star"><svg viewBox="0 0 24 24"><path d="M12 1l2.4 6.9L21 4.5l-3.4 6.4 6.9 1.1-6.9 1.1L21 19.5l-6.6-3.4L12 23l-2.4-6.9L3 19.5l3.4-6.4L-.5 12l6.9-1.1L3 4.5l6.6 3.4z"/></svg></span>Start a project</span>
         <h2>Let's make<br>it <em>visible.</em></h2>
-        <p>Tell us a little about your business and what you're working on. The Strum team will be in touch.</p>
+        <p class="sc-booking">Now booking January and February shoots.</p>
+        <p>Tell us a little about your business and what you're working on. No obligation, just a quick chat with the Strum team.</p>
         <p class="sc-call">Prefer to talk? <a href="tel:+61370569217">+61 3 7056 9217</a></p>
       </div>
       <div class="form ghl-form-wrap rv">
@@ -1066,7 +1101,10 @@
   </div>
 </section>
 
-<a class="sc-sticky" href="#enquire" data-track-cta="form_jump" data-cta-location="sticky_mobile">Start a project <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></a>
+<div class="sc-sticky">
+  <a class="sc-sticky-call" href="tel:+61370569217" data-cta-location="sticky_mobile" aria-label="Call Strum Media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  <a class="sc-sticky-main" href="#enquire" data-track-cta="form_jump" data-cta-location="sticky_mobile">Start a project <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span></a>
+</div>
 
 <!-- MINIMAL FOOTER: legal links only -->
 <footer class="sc-foot">
@@ -1095,6 +1133,17 @@
     btn.addEventListener('click',function(){v.play();});
     v.addEventListener('play',function(){w.classList.add('playing');});
     v.addEventListener('pause',function(){if(v.currentTime<0.2)w.classList.remove('playing');});
+  });
+  /* when a film or reel finishes, offer the next step */
+  [].forEach.call(document.querySelectorAll('.sc-film video,.sc-reel video'),function(v){
+    var box=v.parentNode;
+    if(!box.classList.contains('cs-film')){box=document.createElement('div');box.className='sc-reel-wrap';v.parentNode.insertBefore(box,v);box.appendChild(v);}
+    var end=document.createElement('div');end.className='sc-end';
+    end.innerHTML='<b>Want this for your site?</b><a href="#enquire" data-track-cta="form_jump" data-cta-location="film_end">Book a quick chat</a><button type="button">Watch again</button>';
+    box.appendChild(end);
+    v.addEventListener('ended',function(){if(document.fullscreenElement||v.webkitDisplayingFullscreen)return;end.classList.add('on');});
+    v.addEventListener('play',function(){end.classList.remove('on');});
+    end.querySelector('button').addEventListener('click',function(){v.currentTime=0;v.play();});
   });
   /* sticky mobile CTA: show after the hero, hide at the form */
   (function(){
