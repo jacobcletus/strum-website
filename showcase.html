@@ -700,6 +700,7 @@
     .sc-top-cta{height:40px;padding:0 16px;font-size:13px}
     .sc-top-call{width:40px;height:40px;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.6)}
     .sc-top-call span{display:none}
+    .sc-hero-contact{right:16px;bottom:16px;height:40px;padding:0 16px;font-size:13px}
     .sc-strip p small{font-size:12px;letter-spacing:.06em}
     .sc-gallery figcaption{padding:28px 10px 9px}
     .sc-gallery figcaption b{font-size:12.5px;line-height:1.2}
@@ -726,7 +727,16 @@
   @keyframes scFade{to{opacity:1;transform:none}}
 
   /* scroll cue */
-  .sc-cue{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,60px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
+  .sc-hero-contact{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(28px,6vh,60px);z-index:3;display:inline-flex;align-items:center;gap:10px;
+    height:46px;padding:0 20px;border-radius:40px;background:#fff;color:#0c0c0c;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+  .sc-hero-contact svg{width:16px;height:16px;fill:var(--orange);transition:fill .2s}
+  .sc-hero-contact:hover{background:var(--orange);color:#fff}
+  .sc-hero-contact:hover svg{fill:#fff}
+  .sc-call-btn{display:inline-flex;align-items:center;gap:10px;height:50px;margin-top:12px;padding:0 24px;border-radius:40px;border:2px solid #0c0c0c;
+    color:#0c0c0c;font-size:15px;font-weight:700;transition:background .2s,color .2s}
+  .sc-call-btn svg{width:17px;height:17px;fill:var(--orange)}
+  .sc-call-btn:hover{background:#0c0c0c;color:#fff}
+  .sc-cue{position:absolute;left:50%;margin-left:-20px;width:40px;bottom:clamp(28px,6vh,60px);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;
     font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
   .sc-cue i{display:block;width:2px;height:54px;background:rgba(255,255,255,.25);position:relative;overflow:hidden;border-radius:2px}
   .sc-cue i:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--orange);animation:scDrop 1.8s ease-in-out infinite}
@@ -822,6 +832,7 @@
       <a class="sc-ghost" href="#films">Watch the work</a>
     </div>
   </div>
+  <a class="sc-hero-contact sc-in d4" href="#enquire" data-track-cta="form_jump" data-cta-location="hero_corner">Contact us now<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a>
   <a class="sc-cue" href="#films" aria-label="Scroll to the work"><span>Scroll</span><i></i></a>
 </section>
 
@@ -1074,7 +1085,8 @@
         <h2>Let's make<br>it <em>visible.</em></h2>
         <p class="sc-booking">Now booking January and February shoots.</p>
         <p>Tell us a little about your business and what you're working on. No obligation, just a quick chat with the Strum team.</p>
-        <p class="sc-call">Prefer to talk? <a href="tel:+61370569217">+61 3 7056 9217</a></p>
+        <p class="sc-call">Prefer to talk?</p>
+        <a class="sc-call-btn" href="tel:+61370569217" data-cta-location="form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call +61 3 7056 9217</a>
       </div>
       <div class="form ghl-form-wrap rv">
         <iframe
