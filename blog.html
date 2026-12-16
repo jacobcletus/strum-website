@@ -842,6 +842,15 @@
 <section style="background:#fff;padding:clamp(30px,5vh,56px) 0 clamp(64px,10vh,120px)">
   <div class="wrap">
     <div class="bl-grid">
+      <a class="bl-card rv" href="/blog-construction-videography-brisbane">
+        <div class="im"><img src="blog-cv-brisbane-card.webp" alt="Aerial view of a basement excavation site among homes and apartments in Brisbane" width="1120" height="700" loading="lazy"></div>
+        <div class="bd">
+          <div class="mt"><span>Construction</span><span class="d">&middot;</span><span>Brisbane</span><span class="d">&middot;</span><span>6 min read</span></div>
+          <h3>Construction Videography in Brisbane: What It Covers and How to Choose a Crew</h3>
+          <p>The videos builders use most, filming on South East Queensland sites, what changes the cost and what to look for in a crew.</p>
+          <span class="rd">Read article <svg viewBox="0 0 24 24"><path d="M5 12h12.2l-4.6-4.6L14 6l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></span>
+        </div>
+      </a>
       <a class="bl-card rv" href="/blog-master-builders-victoria-awards-entry">
         <div class="im"><img src="blog-mbv-awards-card.webp" alt="Aerial view of a finished luxury apartment development in Hampton, Melbourne" width="1120" height="700" loading="lazy"></div>
         <div class="bd">
@@ -1005,6 +1014,7 @@
         </div>
       </a>
     </div>
+    <nav class="bl-pager" aria-label="Blog pages"></nav>
   </div>
 </section>
 
@@ -1125,6 +1135,33 @@ if(cur==='services'||cur.indexOf('service-')===0||/-media$/.test(cur))sec='servi
 else if(cur==='projects'||cur.indexOf('project-')===0)sec='projects';
 document.querySelectorAll('header .nav ul a,.mobile-menu>a').forEach(function(a){if(k(a.getAttribute('href'))===sec)a.classList.add('nav-active');});
 document.querySelectorAll('.dd-inner a,.mobile-menu .mm-sub').forEach(function(a){if(k(a.getAttribute('href'))===cur)a.classList.add('nav-active');});})();
+</script>
+<style>
+.bl-pager{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(40px,6vh,72px)}
+.bl-pager:empty{display:none}
+.bl-pager button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#0c0c0c;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.bl-pager button:hover{border-color:#0c0c0c}
+.bl-pager button[aria-current="page"]{background:#0c0c0c;border-color:#0c0c0c;color:#fff;cursor:default}
+.bl-card[hidden]{display:none}
+</style>
+<script>
+/* blog list: 6 posts per page, numbered buttons underneath. Without JS every post shows. */
+(function(){
+  var grid=document.querySelector('.bl-grid'),pager=document.querySelector('.bl-pager');
+  if(!grid||!pager)return;
+  var cards=[].slice.call(grid.querySelectorAll('.bl-card')),per=6,pages=Math.ceil(cards.length/per);
+  if(pages<2)return;
+  function show(p,jump){
+    p=Math.min(Math.max(p,1),pages);
+    cards.forEach(function(c,i){var on=i>=(p-1)*per&&i<p*per;c.hidden=!on;if(on)c.classList.add('in');});
+    [].forEach.call(pager.children,function(b,i){if(i+1===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    try{history.replaceState(null,'',p>1?'?page='+p:location.pathname);}catch(e){}
+    if(jump){var y=grid.getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:y,behavior:'smooth'});}
+  }
+  for(var i=1;i<=pages;i++){(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label','Page '+n);b.addEventListener('click',function(){show(n,true);});pager.appendChild(b);})(i);}
+  var m=/[?&]page=(\d+)/.exec(location.search);
+  show(m?parseInt(m[1],10):1,false);
+})();
 </script>
 </body>
 </html>
