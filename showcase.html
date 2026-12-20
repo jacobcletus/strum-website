@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="sc-hero-poster-m.webp" media="(max-width:767px)" fetchpriority="high">
+<link rel="preload" as="image" href="sc-hero-poster.webp" media="(min-width:768px)" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L6NXGCSZXF"></script>
 <script>
@@ -627,7 +629,9 @@
 
   .sc-hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;background:#0c0c0c;color:#fff}
   .sc-hero-media{position:absolute;inset:0}
-  .sc-hero-media video{width:100%;height:100%;object-fit:cover;display:block}
+  .sc-hero-media img,.sc-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .sc-hero-media video{opacity:0;transition:opacity .6s ease}
+  .sc-hero-media video.on{opacity:1}
   .sc-hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,.78) 0%,rgba(12,12,12,.2) 30%,rgba(12,12,12,.78) 100%)}
   .sc-hero-in{position:relative;z-index:2;padding-top:140px;padding-bottom:clamp(48px,9vh,110px)}
   .sc-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#fff}
@@ -713,7 +717,7 @@
   @media(max-width:700px){.sc-logo img{height:24px}}
 
   /* slow push-in on the hero footage */
-  .sc-hero-media video{animation:scZoom 22s ease-in-out infinite alternate;transform-origin:60% 50%}
+  .sc-hero-media img,.sc-hero-media video{animation:scZoom 22s ease-in-out infinite alternate;transform-origin:60% 50%}
   @keyframes scZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 
   /* hero text arrives line by line */
@@ -723,7 +727,7 @@
   .sc-hero h1 .ln:nth-child(2)>span{animation-delay:.42s}
   @keyframes scUp{to{transform:none}}
   .sc-in{opacity:0;transform:translateY(16px);animation:scFade .8s cubic-bezier(.2,.7,.2,1) forwards}
-  .sc-in.d1{animation-delay:.1s}.sc-in.d3{animation-delay:.75s}.sc-in.d4{animation-delay:.95s}
+  .sc-in.d1{animation-delay:.05s}.sc-in.d3{animation-delay:.3s}.sc-in.d4{animation-delay:.42s}
   @keyframes scFade{to{opacity:1;transform:none}}
 
   /* scroll cue */
@@ -793,7 +797,7 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .sc-hero-media video,.sc-marq-t,.sc-play svg,.sc-cue i:after{animation:none}
+    .sc-hero-media img,.sc-hero-media video,.sc-marq-t,.sc-play svg,.sc-cue i:after{animation:none}
     .sc-hero h1 .ln>span,.sc-in{animation:none;transform:none;opacity:1}
     .sc-gallery figure,.sc-tags li,.sc-reel{opacity:1;transform:none;transition:none}
   }
@@ -815,10 +819,12 @@
 <!-- HERO -->
 <section class="sc-hero">
   <div class="sc-hero-media" aria-hidden="true">
-    <video poster="hero-2026-poster.jpg" autoplay muted loop playsinline preload="auto">
-      <source src="hero-2026.mp4" type="video/mp4" media="(min-width: 768px)">
-      <source src="hero-2026-mobile.mp4" type="video/mp4">
-    </video>
+    <picture>
+      <source media="(max-width:767px)" srcset="sc-hero-poster-m.webp" width="1000" height="562">
+      <img src="sc-hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+    </picture>
+    <!-- footage starts after the page has painted, so it never holds up the first view -->
+    <video autoplay muted loop playsinline preload="none" data-src="hero-2026.mp4" data-src-m="hero-2026-mobile.mp4"></video>
   </div>
   <div class="sc-hero-ov"></div>
   <div class="wrap sc-hero-in">
@@ -850,9 +856,10 @@
       <figure class="sc-film">
         <div class="cs-film sc-playable">
           <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
-          <video controls playsinline preload="none" poster="gcp-film-poster.jpg"
+          <video controls playsinline preload="none" data-poster="sc-poster-gcp.webp"
                  data-video-id="gcp_frankston_pour" data-video-title="Geelong Concrete Pumping Frankston pour"
                  aria-label="Geelong Concrete Pumping Frankston pour film by Strum Media">
+            <source src="gcp-film-m.mp4" type="video/mp4" media="(max-width:767px)">
             <source src="gcp-film.mp4" type="video/mp4">
           </video>
         </div>
@@ -861,9 +868,10 @@
       <figure class="sc-film">
         <div class="cs-film sc-playable">
           <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
-          <video controls playsinline preload="none" poster="t4b-film-poster.jpg"
+          <video controls playsinline preload="none" data-poster="sc-poster-t4b.webp"
                  data-video-id="tech4best_slab_pour" data-video-title="Tech4Best industrial slab pour"
                  aria-label="Tech4Best industrial slab pour film by Strum Media">
+            <source src="t4b-film-m.mp4" type="video/mp4" media="(max-width:767px)">
             <source src="t4b-film.mp4" type="video/mp4">
           </video>
         </div>
@@ -885,9 +893,10 @@
       <figure class="sc-film">
         <div class="cs-film sc-playable">
           <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
-          <video controls playsinline preload="none" poster="bne-delta-dig-poster.jpg"
+          <video controls playsinline preload="none" data-poster="sc-poster-bne-dig.webp"
                  data-video-id="bne_delta_excavation" data-video-title="Delta Group Brisbane excavation"
                  aria-label="Delta Group Brisbane excavation film by Strum Media">
+            <source src="bne-delta-dig-m.mp4" type="video/mp4" media="(max-width:767px)">
             <source src="bne-delta-dig.mp4" type="video/mp4">
           </video>
         </div>
@@ -896,9 +905,10 @@
       <figure class="sc-film">
         <div class="cs-film sc-playable">
           <button class="sc-play" type="button" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Play film</span></button>
-          <video controls playsinline preload="none" poster="bne-delta-demo-poster.jpg"
+          <video controls playsinline preload="none" data-poster="sc-poster-bne-demo.webp"
                  data-video-id="bne_delta_demolition" data-video-title="Delta Group Brisbane demolition"
                  aria-label="Delta Group Brisbane demolition film by Strum Media">
+            <source src="bne-delta-demo-m.mp4" type="video/mp4" media="(max-width:767px)">
             <source src="bne-delta-demo.mp4" type="video/mp4">
           </video>
         </div>
@@ -918,21 +928,21 @@
     </div>
     <div class="sc-reel-grid rv">
       <figure class="sc-reel">
-        <video controls playsinline preload="none" poster="reel-strum-poster.jpg"
+        <video controls playsinline preload="none" data-poster="sc-poster-reel-strum.webp"
                data-video-id="reel_commercial" data-video-title="Commercial construction reel">
           <source src="reel-strum.mp4" type="video/mp4">
         </video>
         <figcaption><b>Commercial builds</b><span>Construction</span></figcaption>
       </figure>
       <figure class="sc-reel">
-        <video controls playsinline preload="none" poster="reel-yuniq-poster.jpg"
+        <video controls playsinline preload="none" data-poster="sc-poster-reel-yuniq.webp"
                data-video-id="reel_home_build" data-video-title="Luxury home build reel">
           <source src="reel-yuniq.mp4" type="video/mp4">
         </video>
         <figcaption><b>Luxury home build</b><span>Residential</span></figcaption>
       </figure>
       <figure class="sc-reel">
-        <video controls playsinline preload="none" poster="reel-kia-poster.jpg"
+        <video controls playsinline preload="none" data-poster="sc-poster-reel-kia.webp"
                data-video-id="reel_site_walkthrough" data-video-title="Site walkthrough reel">
           <source src="reel-kia.mp4" type="video/mp4">
         </video>
@@ -960,14 +970,14 @@
       <p>Stills and drone work from recent Melbourne jobs.</p>
     </div>
     <div class="sc-gallery rv">
-      <figure><img loading="lazy" src="westgate-1.webp" alt="Drone view of the West Gate Bridge at sunrise" width="1700" height="1275"><figcaption><b>West Gate Bridge</b><span>Infrastructure</span></figcaption></figure>
-      <figure><img loading="lazy" src="gcp-gal-3.webp" alt="Top down drone view of a basement pour in Frankston" width="1900" height="831"><figcaption><b>Geelong Concrete Pumping</b><span>Concreting</span></figcaption></figure>
-      <figure><img loading="lazy" src="clayton-hero.webp" alt="Delta Group crew on site at Clayton Business Park" width="2000" height="1000"><figcaption><b>Clayton Business Park</b><span>Demolition</span></figcaption></figure>
-      <figure><img loading="lazy" src="hume-gal-2.webp" alt="Crane lifting roof sheets onto a school building" width="1300" height="975"><figcaption><b>Hume Anglican Grammar</b><span>Roofing</span></figcaption></figure>
-      <figure><img loading="lazy" src="scotch-gal-3.webp" alt="Excavator demolishing a building at Scotch Hill Gardens" width="1900" height="831"><figcaption><b>Scotch Hill Gardens</b><span>Demolition</span></figcaption></figure>
-      <figure><img loading="lazy" src="mercs-hero.webp" alt="MERCS Projects crew finishing a concrete slab" width="1672" height="836"><figcaption><b>MERCS Projects</b><span>Residential build</span></figcaption></figure>
-      <figure><img loading="lazy" src="kover-hero.webp" alt="Finished luxury apartments in Hampton" width="1672" height="836"><figcaption><b>Kover Construction</b><span>Apartments</span></figcaption></figure>
-      <figure><img loading="lazy" src="p1-hero.webp" alt="Profect1 roofers working on a rooftop" width="1717" height="858"><figcaption><b>Profect1</b><span>Recruitment content</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-westgate-1.webp" alt="Drone view of the West Gate Bridge at sunrise" width="800" height="600"><figcaption><b>West Gate Bridge</b><span>Infrastructure</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-gcp-gal-3.webp" alt="Top down drone view of a basement pour in Frankston" width="800" height="600"><figcaption><b>Geelong Concrete Pumping</b><span>Concreting</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-clayton-hero.webp" alt="Delta Group crew on site at Clayton Business Park" width="800" height="600"><figcaption><b>Clayton Business Park</b><span>Demolition</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-hume-gal-2.webp" alt="Crane lifting roof sheets onto a school building" width="800" height="600"><figcaption><b>Hume Anglican Grammar</b><span>Roofing</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-scotch-gal-3.webp" alt="Excavator demolishing a building at Scotch Hill Gardens" width="800" height="600"><figcaption><b>Scotch Hill Gardens</b><span>Demolition</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-mercs-hero.webp" alt="MERCS Projects crew finishing a concrete slab" width="800" height="600"><figcaption><b>MERCS Projects</b><span>Residential build</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-kover-hero.webp" alt="Finished luxury apartments in Hampton" width="800" height="600"><figcaption><b>Kover Construction</b><span>Apartments</span></figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="sc-gal-p1-hero.webp" alt="Profect1 roofers working on a rooftop" width="800" height="600"><figcaption><b>Profect1</b><span>Recruitment content</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -982,73 +992,73 @@
     </div>
 <div class="logo-row">
     <div class="logo-track">
-      <img decoding="async" class="logo-img big" src="logos/delta-group.webp" alt="Delta Group" width="625" height="125">
-      <img decoding="async" class="logo-img" src="logos/oreana.webp" alt="Oreana" width="2901" height="501">
-      <img decoding="async" class="logo-img" src="logos/qest.webp" alt="Qest Infrastructure" width="650" height="384">
-      <img decoding="async" class="logo-img" src="logos/my-robes.webp" alt="My Robes" width="500" height="72">
-      <img decoding="async" class="logo-img" src="logos/browns-piling.svg" alt="Browns Piling" width="238" height="90">
-      <img decoding="async" class="logo-img" src="logos/varcon.webp" alt="Varcon Group" width="1202" height="220">
-      <img decoding="async" class="logo-img" src="logos/profec.webp" alt="Profec" width="517" height="448">
-      <img decoding="async" class="logo-img med" src="logos/kover-white.webp" alt="Kover Construction" width="855" height="268">
-      <img decoding="async" class="logo-img" src="logos/kappacon.webp" alt="kappaCON" width="1968" height="411">
-      <img decoding="async" class="logo-img tall" src="logos/yuniq.webp" alt="Yuniq Homes &amp; Developments" width="1200" height="806">
-      <img decoding="async" class="logo-img" src="logos/axis-imaging.webp" alt="Axis Imaging" width="312" height="150">
-      <img decoding="async" class="logo-img tall" src="logos/bandeys-roofing.webp" alt="Bandeys Roofing" width="304" height="260">
-      <img decoding="async" class="logo-img" src="logos/collab-electrical.webp" alt="Collab Electrical Group" width="584" height="150">
-      <img decoding="async" class="logo-img tall" src="logos/mercs-projects.webp" alt="Mercs Projects &amp; Developments" width="481" height="260">
-      <img decoding="async" class="logo-img med" src="logos/head2toe.webp" alt="Head2Toe Physiotherapy &amp; Podiatry" width="642" height="200">
-      <img decoding="async" class="logo-img big" src="logos/delta-group.webp" alt="Delta Group" width="625" height="125">
-      <img decoding="async" class="logo-img" src="logos/oreana.webp" alt="Oreana" width="2901" height="501">
-      <img decoding="async" class="logo-img" src="logos/qest.webp" alt="Qest Infrastructure" width="650" height="384">
-      <img decoding="async" class="logo-img" src="logos/my-robes.webp" alt="My Robes" width="500" height="72">
-      <img decoding="async" class="logo-img" src="logos/browns-piling.svg" alt="Browns Piling" width="238" height="90">
-      <img decoding="async" class="logo-img" src="logos/varcon.webp" alt="Varcon Group" width="1202" height="220">
-      <img decoding="async" class="logo-img" src="logos/profec.webp" alt="Profec" width="517" height="448">
-      <img decoding="async" class="logo-img med" src="logos/kover-white.webp" alt="Kover Construction" width="855" height="268">
-      <img decoding="async" class="logo-img" src="logos/kappacon.webp" alt="kappaCON" width="1968" height="411">
-      <img decoding="async" class="logo-img tall" src="logos/yuniq.webp" alt="Yuniq Homes &amp; Developments" width="1200" height="806">
-      <img decoding="async" class="logo-img" src="logos/axis-imaging.webp" alt="Axis Imaging" width="312" height="150">
-      <img decoding="async" class="logo-img tall" src="logos/bandeys-roofing.webp" alt="Bandeys Roofing" width="304" height="260">
-      <img decoding="async" class="logo-img" src="logos/collab-electrical.webp" alt="Collab Electrical Group" width="584" height="150">
-      <img decoding="async" class="logo-img tall" src="logos/mercs-projects.webp" alt="Mercs Projects &amp; Developments" width="481" height="260">
-      <img decoding="async" class="logo-img med" src="logos/head2toe.webp" alt="Head2Toe Physiotherapy &amp; Podiatry" width="642" height="200">
+      <img decoding="async" class="logo-img big" data-src="logos/delta-group.webp" alt="Delta Group" width="625" height="125">
+      <img decoding="async" class="logo-img" data-src="logos/oreana-sm.webp" alt="Oreana" width="420" height="73">
+      <img decoding="async" class="logo-img" data-src="logos/qest-sm.webp" alt="Qest Infrastructure" width="288" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/my-robes.webp" alt="My Robes" width="500" height="72">
+      <img decoding="async" class="logo-img" data-src="logos/browns-piling.svg" alt="Browns Piling" width="238" height="90">
+      <img decoding="async" class="logo-img" data-src="logos/varcon.webp" alt="Varcon Group" width="1202" height="220">
+      <img decoding="async" class="logo-img" data-src="logos/profec-sm.webp" alt="Profec" width="196" height="170">
+      <img decoding="async" class="logo-img med" data-src="logos/kover-white-sm.webp" alt="Kover Construction" width="420" height="132">
+      <img decoding="async" class="logo-img" data-src="logos/kappacon-sm.webp" alt="kappaCON" width="420" height="88">
+      <img decoding="async" class="logo-img tall" data-src="logos/yuniq-sm.webp" alt="Yuniq Homes &amp; Developments" width="253" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/axis-imaging.webp" alt="Axis Imaging" width="312" height="150">
+      <img decoding="async" class="logo-img tall" data-src="logos/bandeys-roofing.webp" alt="Bandeys Roofing" width="304" height="260">
+      <img decoding="async" class="logo-img" data-src="logos/collab-electrical.webp" alt="Collab Electrical Group" width="584" height="150">
+      <img decoding="async" class="logo-img tall" data-src="logos/mercs-projects.webp" alt="Mercs Projects &amp; Developments" width="481" height="260">
+      <img decoding="async" class="logo-img med" data-src="logos/head2toe-sm.webp" alt="Head2Toe Physiotherapy &amp; Podiatry" width="420" height="131">
+      <img decoding="async" class="logo-img big" data-src="logos/delta-group.webp" alt="Delta Group" width="625" height="125">
+      <img decoding="async" class="logo-img" data-src="logos/oreana-sm.webp" alt="Oreana" width="420" height="73">
+      <img decoding="async" class="logo-img" data-src="logos/qest-sm.webp" alt="Qest Infrastructure" width="288" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/my-robes.webp" alt="My Robes" width="500" height="72">
+      <img decoding="async" class="logo-img" data-src="logos/browns-piling.svg" alt="Browns Piling" width="238" height="90">
+      <img decoding="async" class="logo-img" data-src="logos/varcon.webp" alt="Varcon Group" width="1202" height="220">
+      <img decoding="async" class="logo-img" data-src="logos/profec-sm.webp" alt="Profec" width="196" height="170">
+      <img decoding="async" class="logo-img med" data-src="logos/kover-white-sm.webp" alt="Kover Construction" width="420" height="132">
+      <img decoding="async" class="logo-img" data-src="logos/kappacon-sm.webp" alt="kappaCON" width="420" height="88">
+      <img decoding="async" class="logo-img tall" data-src="logos/yuniq-sm.webp" alt="Yuniq Homes &amp; Developments" width="253" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/axis-imaging.webp" alt="Axis Imaging" width="312" height="150">
+      <img decoding="async" class="logo-img tall" data-src="logos/bandeys-roofing.webp" alt="Bandeys Roofing" width="304" height="260">
+      <img decoding="async" class="logo-img" data-src="logos/collab-electrical.webp" alt="Collab Electrical Group" width="584" height="150">
+      <img decoding="async" class="logo-img tall" data-src="logos/mercs-projects.webp" alt="Mercs Projects &amp; Developments" width="481" height="260">
+      <img decoding="async" class="logo-img med" data-src="logos/head2toe-sm.webp" alt="Head2Toe Physiotherapy &amp; Podiatry" width="420" height="131">
     </div>
   </div>
 
   <div class="logo-row">
     <div class="logo-track rtl">
-      <img decoding="async" class="logo-img tall" src="logos/whelan.webp" alt="Whelan The Wrecker" width="766" height="364">
-      <img decoding="async" class="logo-img" src="logos/delta-recycling.svg" alt="Delta Recycling" width="168" height="30">
-      <img decoding="async" class="logo-img tall" src="logos/ray-white.webp" alt="Ray White acreage property tour by Strum Media" width="400" height="400">
-      <img decoding="async" class="logo-img" src="logos/vpd.webp" alt="VPD Construction" width="350" height="116">
-      <img decoding="async" class="logo-img" src="logos/cma.svg" alt="CMA Contracting" width="277" height="90">
-      <img decoding="async" class="logo-img med" src="logos/eph.webp" alt="EPH" width="478" height="200">
-      <img decoding="async" class="logo-img tall" src="logos/holmes-plumbing.webp" alt="Holmes Plumbing Co" width="624" height="260">
-      <img decoding="async" class="logo-img tall" src="logos/widi-ngaruwa.webp" alt="Widi Ngaruwa Aboriginal Contractors" width="305" height="255">
-      <img decoding="async" class="logo-img" src="logos/muv.webp" alt="MUV" width="4359" height="815">
-      <img decoding="async" class="logo-img" src="logos/delta-rent.svg" alt="Delta Rent" width="130" height="29">
-      <img decoding="async" class="logo-img" src="logos/brc-piling-white.webp" alt="BRC Piling &amp; Foundation" width="480" height="272">
-      <img decoding="async" class="logo-img tall" src="logos/jag-sq.webp" alt="JAG SQ Developments" width="700" height="625">
-      <img decoding="async" class="logo-img med" src="logos/esg.webp" alt="ESG" width="483" height="200">
-      <img decoding="async" class="logo-img" src="logos/sjr-building-group.webp" alt="SJR Building Group" width="608" height="150">
-      <img decoding="async" class="logo-img med" src="logos/techs4best.webp" alt="Techs4Best Solutions" width="623" height="200">
-      <img decoding="async" class="logo-img tall" src="logos/perfect-edge.webp" alt="Perfect Edge Carpentry" width="303" height="260">
-      <img decoding="async" class="logo-img tall" src="logos/whelan.webp" alt="Whelan The Wrecker" width="766" height="364">
-      <img decoding="async" class="logo-img" src="logos/delta-recycling.svg" alt="Delta Recycling" width="168" height="30">
-      <img decoding="async" class="logo-img tall" src="logos/ray-white.webp" alt="Ray White acreage property tour by Strum Media" width="400" height="400">
-      <img decoding="async" class="logo-img" src="logos/vpd.webp" alt="VPD Construction" width="350" height="116">
-      <img decoding="async" class="logo-img" src="logos/cma.svg" alt="CMA Contracting" width="277" height="90">
-      <img decoding="async" class="logo-img med" src="logos/eph.webp" alt="EPH" width="478" height="200">
-      <img decoding="async" class="logo-img tall" src="logos/holmes-plumbing.webp" alt="Holmes Plumbing Co" width="624" height="260">
-      <img decoding="async" class="logo-img tall" src="logos/widi-ngaruwa.webp" alt="Widi Ngaruwa Aboriginal Contractors" width="305" height="255">
-      <img decoding="async" class="logo-img" src="logos/muv.webp" alt="MUV" width="4359" height="815">
-      <img decoding="async" class="logo-img" src="logos/delta-rent.svg" alt="Delta Rent" width="130" height="29">
-      <img decoding="async" class="logo-img" src="logos/brc-piling-white.webp" alt="BRC Piling &amp; Foundation" width="480" height="272">
-      <img decoding="async" class="logo-img tall" src="logos/jag-sq.webp" alt="JAG SQ Developments" width="700" height="625">
-      <img decoding="async" class="logo-img med" src="logos/esg.webp" alt="ESG" width="483" height="200">
-      <img decoding="async" class="logo-img" src="logos/sjr-building-group.webp" alt="SJR Building Group" width="608" height="150">
-      <img decoding="async" class="logo-img med" src="logos/techs4best.webp" alt="Techs4Best Solutions" width="623" height="200">
-      <img decoding="async" class="logo-img tall" src="logos/perfect-edge.webp" alt="Perfect Edge Carpentry" width="303" height="260">
+      <img decoding="async" class="logo-img tall" data-src="logos/whelan.webp" alt="Whelan The Wrecker" width="766" height="364">
+      <img decoding="async" class="logo-img" data-src="logos/delta-recycling.svg" alt="Delta Recycling" width="168" height="30">
+      <img decoding="async" class="logo-img tall" data-src="logos/ray-white-sm.webp" alt="Ray White acreage property tour by Strum Media" width="170" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/vpd.webp" alt="VPD Construction" width="350" height="116">
+      <img decoding="async" class="logo-img" data-src="logos/cma.svg" alt="CMA Contracting" width="277" height="90">
+      <img decoding="async" class="logo-img med" data-src="logos/eph.webp" alt="EPH" width="478" height="200">
+      <img decoding="async" class="logo-img tall" data-src="logos/holmes-plumbing-sm.webp" alt="Holmes Plumbing Co" width="408" height="170">
+      <img decoding="async" class="logo-img tall" data-src="logos/widi-ngaruwa.webp" alt="Widi Ngaruwa Aboriginal Contractors" width="305" height="255">
+      <img decoding="async" class="logo-img" data-src="logos/muv-sm.webp" alt="MUV" width="420" height="79">
+      <img decoding="async" class="logo-img" data-src="logos/delta-rent.svg" alt="Delta Rent" width="130" height="29">
+      <img decoding="async" class="logo-img" data-src="logos/brc-piling-white.webp" alt="BRC Piling &amp; Foundation" width="480" height="272">
+      <img decoding="async" class="logo-img tall" data-src="logos/jag-sq-sm.webp" alt="JAG SQ Developments" width="190" height="170">
+      <img decoding="async" class="logo-img med" data-src="logos/esg.webp" alt="ESG" width="483" height="200">
+      <img decoding="async" class="logo-img" data-src="logos/sjr-building-group.webp" alt="SJR Building Group" width="608" height="150">
+      <img decoding="async" class="logo-img med" data-src="logos/techs4best.webp" alt="Techs4Best Solutions" width="623" height="200">
+      <img decoding="async" class="logo-img tall" data-src="logos/perfect-edge.webp" alt="Perfect Edge Carpentry" width="303" height="260">
+      <img decoding="async" class="logo-img tall" data-src="logos/whelan.webp" alt="Whelan The Wrecker" width="766" height="364">
+      <img decoding="async" class="logo-img" data-src="logos/delta-recycling.svg" alt="Delta Recycling" width="168" height="30">
+      <img decoding="async" class="logo-img tall" data-src="logos/ray-white-sm.webp" alt="Ray White acreage property tour by Strum Media" width="170" height="170">
+      <img decoding="async" class="logo-img" data-src="logos/vpd.webp" alt="VPD Construction" width="350" height="116">
+      <img decoding="async" class="logo-img" data-src="logos/cma.svg" alt="CMA Contracting" width="277" height="90">
+      <img decoding="async" class="logo-img med" data-src="logos/eph.webp" alt="EPH" width="478" height="200">
+      <img decoding="async" class="logo-img tall" data-src="logos/holmes-plumbing-sm.webp" alt="Holmes Plumbing Co" width="408" height="170">
+      <img decoding="async" class="logo-img tall" data-src="logos/widi-ngaruwa.webp" alt="Widi Ngaruwa Aboriginal Contractors" width="305" height="255">
+      <img decoding="async" class="logo-img" data-src="logos/muv-sm.webp" alt="MUV" width="420" height="79">
+      <img decoding="async" class="logo-img" data-src="logos/delta-rent.svg" alt="Delta Rent" width="130" height="29">
+      <img decoding="async" class="logo-img" data-src="logos/brc-piling-white.webp" alt="BRC Piling &amp; Foundation" width="480" height="272">
+      <img decoding="async" class="logo-img tall" data-src="logos/jag-sq-sm.webp" alt="JAG SQ Developments" width="190" height="170">
+      <img decoding="async" class="logo-img med" data-src="logos/esg.webp" alt="ESG" width="483" height="200">
+      <img decoding="async" class="logo-img" data-src="logos/sjr-building-group.webp" alt="SJR Building Group" width="608" height="150">
+      <img decoding="async" class="logo-img med" data-src="logos/techs4best.webp" alt="Techs4Best Solutions" width="623" height="200">
+      <img decoding="async" class="logo-img tall" data-src="logos/perfect-edge.webp" alt="Perfect Edge Carpentry" width="303" height="260">
     </div>
   
   </div>
@@ -1090,6 +1100,7 @@
       </div>
       <div class="form ghl-form-wrap rv">
         <iframe
+          loading="lazy"
           src="https://api.leadconnectorhq.com/widget/form/8TDDLrWWZSmbU0mYekPN"
           style="width:100%;height:100%;border:none;background:transparent"
           id="inline-8TDDLrWWZSmbU0mYekPN"
@@ -1127,6 +1138,35 @@
 </footer>
 
 <script>
+  /* hero footage: start once the page has loaded, skip on data saver or very slow connections */
+  (function(){
+    var v=document.querySelector('.sc-hero-media video');if(!v)return;
+    var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||''))return;
+    var tap=0,done=false;
+    window.addEventListener('pointerdown',function(){tap=Date.now();},{passive:true,capture:true});
+    function go(){
+      if(done)return;
+      if(Date.now()-tap<2500){setTimeout(go,800);return;}
+      done=true;
+      v.addEventListener('playing',function(){v.classList.add('on');});
+      v.src=v.getAttribute(window.matchMedia('(max-width:767px)').matches?'data-src-m':'data-src');
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    }
+    if(document.readyState==='complete')setTimeout(go,200);else window.addEventListener('load',function(){setTimeout(go,200);});
+    setTimeout(go,4500);
+  })();
+  /* film covers and client logos load as the visitor gets close to them */
+  (function(){
+    function poster(v){if(v.getAttribute('data-poster')){v.poster=v.getAttribute('data-poster');v.removeAttribute('data-poster');}}
+    function logos(){[].forEach.call(document.querySelectorAll('img[data-src]'),function(i){i.addEventListener('load',function(){window.dispatchEvent(new Event('resize'));});i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});}
+    var vids=[].slice.call(document.querySelectorAll('video[data-poster]')),cl=document.querySelector('.clients');
+    var rows=[].slice.call(document.querySelectorAll('.sc-film-grid,.sc-reel-grid'));
+    if(!('IntersectionObserver' in window)){vids.forEach(poster);logos();return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+      if(e.target===cl)logos();else [].forEach.call(e.target.querySelectorAll('video[data-poster]'),poster);});},{rootMargin:'900px 0px'});
+    rows.forEach(function(r){io.observe(r);});
+    if(cl)io.observe(cl);
+  })();
   /* reveal on scroll */
   (function(){
     var els=document.querySelectorAll('.rv');
