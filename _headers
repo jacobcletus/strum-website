@@ -43,6 +43,12 @@
 /showcase.html
   X-Robots-Tag: noindex, nofollow
 
+# $750 offer ad landing page: never index
+/offer
+  X-Robots-Tag: noindex, nofollow
+/offer.html
+  X-Robots-Tag: noindex, nofollow
+
 # Security / best-practice headers (site-wide)
 /*
   X-Content-Type-Options: nosniff
